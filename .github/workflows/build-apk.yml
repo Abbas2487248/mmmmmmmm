@@ -2,7 +2,7 @@ name: Build Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
 permissions:
   contents: read
 jobs:
@@ -13,8 +13,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
-      - uses: android-actions/setup-android@v3
+          java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
       - name: Build debug APK
         run: gradle assembleDebug
@@ -22,3 +21,4 @@ jobs:
         with:
           name: YallaLudoAuto-debug
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
